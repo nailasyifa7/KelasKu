@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff4f8" />
+  <title>KelasKu — Ruang Pengajar</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <!-- Auth & Role Verification Loading Gate -->
+  <div class="auth-screen" id="authGate">
+    <div class="auth-card" style="text-align:center;max-width:410px">
+      <div class="auth-logo-badge">
+        <span class="brand-mark" style="width:26px;height:26px;font-size:15px;border-radius:9px;display:inline-grid;place-items:center;line-height:1">k<span>.</span></span>
+        <span>KelasKu · Ruang Pengajar</span>
+      </div>
+      <div class="spinner-soft" style="margin:14px auto"></div>
+      <h1 class="auth-title" style="font-size:19px">Menyiapkan Ruang Pengajar...</h1>
+      <p class="auth-subtitle" id="authGateMsg">Memverifikasi sesi Google dan hak akses pengajar di database.</p>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell" style="display:none">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="KelasKu beranda" data-page="dashboard">
+        <span class="brand-mark">k<span>.</span></span>
+        <span><strong>KelasKu</strong><small>belajar, bertumbuh</small></span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Navigasi pengajar">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span><span class="nav-text">Beranda Pengajar</span></button>
+        <button class="nav-item" data-page="classes"><span class="nav-icon">▤</span><span class="nav-text">Manajemen Kelas</span></button>
+        <button class="nav-item" data-page="tasks"><span class="nav-icon">✓</span><span class="nav-text">Bank Soal &amp; Tugas</span></button>
+        <button class="nav-item" data-page="progress"><span class="nav-icon">↗</span><span class="nav-text">Analisis Siswa &amp; Nilai</span></button>
+        <button class="nav-item" data-page="help"><span class="nav-icon">♡</span><span class="nav-text">Tanya-Jawab Siswa</span><span class="nav-badge" id="navHelpBadge" style="display:none">0</span></button>
+      </nav>
+
+      <div class="sidebar-note" id="sidebarNote">
+        <div class="note-sparkle">✎</div>
+        <strong>Membimbing dengan empati.</strong>
+        <p>Analisis data belajar siswa membantumu menyiapkan penjelasan yang tepat sasaran.</p>
+      </div>
+
+      <div class="profile-mini" id="profileMini">
+        <div class="avatar teacher" id="profileAvatar">PG</div>
+        <div class="profile-info" id="openProfileBtn" style="cursor:pointer;min-width:0;flex:1" title="Klik untuk melihat &amp; mengedit profil">
+          <strong id="profileName" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pengajar</strong>
+          <small id="profileRole">Pengajar Utama · KelasKu</small>
+        </div>
+        <button class="dots" id="sidebarLogoutBtn" title="Keluar dari akun" aria-label="Keluar">⎋</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb"><span id="breadcrumbScope">Ruang Pengajar</span><b>/</b><strong id="breadcrumbCurrent">Beranda</strong></div>
+        <div class="top-actions">
+          <button class="pov-badge-btn" id="topbarProfileBtn" type="button" title="Klik untuk melihat profil pengguna">
+            <span class="tiny-dot"></span>
+            <span>Mode: <strong>Pengajar</strong></span>
+            <span class="pov-switch-hint">Profil ✎</span>
+          </button>
+          <button class="secondary-btn btn-sm" id="manageRolesBtn" type="button" title="Kelola Role Pengguna">Peran Akun</button>
+          <button class="logout-btn" id="logoutBtn" type="button" title="Keluar dari akun">
+            <span class="logout-icon">⎋</span>
+            <span>Keluar</span>
+          </button>
+          <button class="icon-button" id="refreshDataBtn" type="button" title="Segarkan data dari Supabase" aria-label="Segarkan data">↻</button>
+        </div>
+      </header>
+
+      <div class="content" id="content">
+        <!-- Rendered by js/teacher.js -->
+      </div>
+
+      <footer class="app-footer">
+        <span>© 2026 KelasKu</span>
+        <span>Belajar lebih terarah, bertumbuh lebih percaya diri <span class="footer-heart">♥</span></span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Tutup">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+
+  <script type="module" src="js/teacher.js"></script>
+</body>
+</html>
+

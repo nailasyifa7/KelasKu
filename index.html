@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff4f8" />
+  <title>KelasKu — Mengarahkan...</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="auth-screen">
+    <div class="auth-card" style="text-align:center;max-width:400px">
+      <div class="auth-logo-badge">
+        <span class="brand-mark" style="width:26px;height:26px;font-size:15px;border-radius:9px;display:inline-grid;place-items:center;line-height:1">k<span>.</span></span>
+        <span>KelasKu</span>
+      </div>
+      <div class="spinner-soft" style="margin:14px auto"></div>
+      <h1 class="auth-title" style="font-size:19px">Memeriksa Sesi Anda...</h1>
+      <p class="auth-subtitle" id="indexGateMsg">Menghubungkan ke sistem autentikasi KelasKu.</p>
+    </div>
+  </main>
+
+  <script type="module">
+    import { supabase, isSupabaseConfigured, buildPageUrl } from "./supabase.js";
+    import { fetchAndEnsureProfile, redirectToRoleDashboard } from "./js/auth.js";
+
+    function redirectToLoginPreservingParams() {
+      const target = new URL(buildPageUrl("login.html"));
+      target.search = window.location.search;
+      target.hash = window.location.hash;
+      window.location.replace(target.href);
+    }
+
+    async function routeEntry() {
+      if (!isSupabaseConfigured || !supabase) {
+        redirectToLoginPreservingParams();
+        return;
+      }
+      try {
+        const { data } = await supabase.auth.getSession();
+        if (!data?.session?.user) {
+          redirectToLoginPreservingParams();
+          return;
+        }
+        const profile = await fetchAndEnsureProfile(data.session.user);
+        redirectToRoleDashboard(profile?.role);
+      } catch {
+        redirectToLoginPreservingParams();
+      }
+    }
+
+    routeEntry();
+  </script>
+</body>
+</html>

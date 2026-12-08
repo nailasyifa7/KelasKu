@@ -1,0 +1,5 @@
+server.py
+supabase_schema.sql
+__pycache__/
+*.pyc
+.DS_Store
